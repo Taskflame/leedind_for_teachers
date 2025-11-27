@@ -1,0 +1,27 @@
+# главная страница сайта
+
+<!DOCTYPE html> 
+<html lang="ru"> <!-- корневой элемент всего HTML-документа -->
+<head> <!-- Внутри head находится метаинформация о странице -->
+  <meta charset="UTF-8"> <!-- указывает кодировку символов: UTF-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- параметры страницы ширины для моб устройтв-->
+  <title>Оставьте заявку</title>
+  <link rel="stylesheet" href="/static/style.css"> <!-- подключаем css-фаил -->>
+</head>
+<body> <!-- то, что видит пользователь в браузере -->
+  <div class="container"> <!-- <div> — универсальный контейнер без семантического смысла, class="container" — задаёт CSS-класс, чтобы применить стили из style.css -->
+    <h1>Оставьте свой Telegram</h1>
+    <form method="POST" action="/submit"> <!-- <form> — начинает HTML-форму, method="POST" — данные отправляются в теле запроса, action="/submit" — URL, куда отправлять данные. -->
+      <input
+        type="text"
+        name="telegram"
+        placeholder="@username"
+        required
+        pattern="@[a-zA-Z0-9_]{5,32}"
+        title="Пример: @ivan123 (5–32 символа, только латиница, цифры, _)"
+      />
+      <button type="submit">Отправить</button>
+    </form>
+  </div>
+</body>
+</html>
